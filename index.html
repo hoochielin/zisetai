@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>字色台 · 中文排版与配色预览</title>
+  <meta name="description" content="字色台：在浏览器里预览中文与西文排版，调节字阶，搭建并导出小色板。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="rail" aria-label="控制面板">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">字</div>
+        <div>
+          <h1>字色台</h1>
+          <p>排版 · 字阶 · 色板</p>
+        </div>
+      </header>
+
+      <section class="block">
+        <h2>字体</h2>
+        <label>
+          中文字体
+          <select id="fontFamily">
+            <option value='"Noto Serif SC", serif'>Noto Serif SC · 衬线</option>
+            <option value='"Noto Sans SC", sans-serif'>Noto Sans SC · 黑体</option>
+            <option value='"ZCOOL XiaoWei", serif'>站酷小薇 · 标题</option>
+            <option value='"Ma Shan Zheng", cursive'>马善政 · 手写</option>
+            <option value='"Songti SC", "SimSun", serif'>系统宋体</option>
+            <option value='"PingFang SC", "Microsoft YaHei", sans-serif'>系统黑体</option>
+          </select>
+        </label>
+        <label>
+          字重
+          <select id="fontWeight">
+            <option value="300">300 Light</option>
+            <option value="400" selected>400 Regular</option>
+            <option value="500">500 Medium</option>
+            <option value="600">600 Semibold</option>
+            <option value="700">700 Bold</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="block">
+        <h2>字阶</h2>
+        <label>
+          正文字号 <span id="sizeVal" class="val">18px</span>
+          <input id="fontSize" type="range" min="12" max="48" value="18" />
+        </label>
+        <label>
+          行高 <span id="lhVal" class="val">1.75</span>
+          <input id="lineHeight" type="range" min="120" max="240" value="175" />
+        </label>
+        <label>
+          字距 <span id="lsVal" class="val">0em</span>
+          <input id="letterSpacing" type="range" min="-40" max="80" value="0" />
+        </label>
+        <label>
+          段落最大宽度 <span id="mwVal" class="val">36rem</span>
+          <input id="maxWidth" type="range" min="20" max="56" value="36" />
+        </label>
+      </section>
+
+      <section class="block">
+        <h2>对齐与样张</h2>
+        <div class="seg" role="group" aria-label="对齐">
+          <button type="button" data-align="left" class="active">左齐</button>
+          <button type="button" data-align="justify">两端</button>
+          <button type="button" data-align="center">居中</button>
+        </div>
+        <label>
+          样张文本
+          <select id="samplePreset">
+            <option value="essay">散文段落</option>
+            <option value="ui">界面短句</option>
+            <option value="heading">标题层级</option>
+            <option value="mixed">中英混排</option>
+            <option value="custom">自定义</option>
+          </select>
+        </label>
+        <label>
+          自定义内容
+          <textarea id="customText" rows="4" placeholder="选择「自定义」后在此编辑…"></textarea>
+        </label>
+      </section>
+
+      <section class="block">
+        <h2>色板</h2>
+        <div class="swatches" id="swatches"></div>
+        <div class="palette-actions">
+          <label class="inline">
+            加色
+            <input id="newColor" type="color" value="#5e9b8a" />
+          </label>
+          <button type="button" id="addColor" class="btn">加入</button>
+          <button type="button" id="exportCss" class="btn ghost">导出 CSS</button>
+          <button type="button" id="exportJson" class="btn ghost">导出 JSON</button>
+        </div>
+        <label>
+          预览纸色
+          <input id="paperColor" type="color" value="#fbf8f1" />
+        </label>
+        <label>
+          预览墨色
+          <input id="inkColor" type="color" value="#1a1a1a" />
+        </label>
+      </section>
+
+      <p class="foot-note">纯前端，数据只在本机。导出不会上传。</p>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-bar">
+        <span>预览</span>
+        <span id="cssSummary" class="mono"></span>
+      </div>
+      <article id="preview" class="preview" contenteditable="true" spellcheck="false"></article>
+      <aside class="scale" aria-label="字阶示意">
+        <h3>字阶示意</h3>
+        <div id="typeScale"></div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="exportDialog">
+    <form method="dialog">
+      <h3 id="exportTitle">导出</h3>
+      <textarea id="exportOut" rows="12" readonly></textarea>
+      <div class="dialog-actions">
+        <button type="button" id="copyExport" class="btn">复制</button>
+        <button value="close" class="btn ghost">关闭</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
